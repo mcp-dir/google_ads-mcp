@@ -1,6 +1,6 @@
 # Assets
 
-- `logo.svg` — logotipo do Google Ads (fonte: `mcp_registry.logo_url`). Substituir pelo definitivo antes do launch nas redes / Smithery.
+- `logo.svg` — monograma do MCP for Google Ads (nunca o logo de marca de terceiro).
 
 ## Pendente antes do launch
 

@@ -1,6 +1,6 @@
 # Ferramentas
 
-Google Ads expõe 29 ferramentas.
+MCP for Google Ads expõe 29 ferramentas.
 
 ### 1. `google_ads_list_accounts`
 **Input**: `account` (opcional), `customer_id` (opcional), `customer_ids` (opcional)
@@ -90,7 +90,7 @@ Pause, enable or remove ad groups.
 ### 18. `google_ads_ad_update_status`
 **Input**: `ads`, `status`, `partial_failure` (opcional), `account` (opcional), `customer_id` (opcional), `customer_ids` (opcional)
 
-Pause, enable or remove ads. Each entry needs ad_group_id + ad_id because the ad resource is keyed by both (customers/X/adGroupAds/{ad_group_id}~{ad_id}). Bulk support: accepts customer_ids for batched execution.
+Pause, enable or remove ads. Each entry needs ad_group_id + ad_id because the ad resource is keyed by both (customers/X/adGroupAds/{ad_group_id}~{ad_id}).
 
 ### 19. `google_ads_keyword_update_status`
 **Input**: `keywords`, `status`, `partial_failure` (opcional), `account` (opcional), `customer_id` (opcional), `customer_ids` (opcional)
@@ -105,10 +105,10 @@ Update max CPC for one or more keywords.
 ### 21. `google_ads_campaign_budget_create`
 **Input**: `name`, `amount`, `delivery_method` (opcional), `account` (opcional), `customer_id` (opcional), `customer_ids` (opcional)
 
-Create a campaign_budget. Required to create a campaign. Amount is daily, in account currency unit (50 = R$50/day). Bulk support: accepts customer_ids for batched execution.
+Create a campaign_budget. Required to create a campaign. Amount is daily, in account currency unit (50 = R$50/day).
 
 ### 22. `google_ads_campaign_create`
-**Input**: `name`, `budget_id`, `channel_type` (opcional), `bidding_strategy` (opcional), `status` (opcional), `eu_political_ad` (opcional), `account` (opcional), `customer_id` (opcional), `budget_ids` (opcional), `customer_ids` (opcional)
+**Input**: `name`, `budget_id`, `channel_type` (opcional), `bidding_strategy` (opcional), `status` (opcional), `merchant_id` (opcional), `feed_label` (opcional), `campaign_priority` (opcional), `eu_political_ad` (opcional), `account` (opcional), `customer_id` (opcional), `budget_ids` (opcional), `merchant_ids` (opcional), `customer_ids` (opcional)
 
 Create a Google Ads campaign. Defaults to channel_type=SEARCH, status=PAUSED (safe), bidding_strategy=MANUAL_CPC. Provide budget_id from google_ads_campaign_budget_create. Declares no EU political advertising by defau…
 
@@ -150,7 +150,7 @@ Detach sitelinks from a campaign / account / ad group.
 ## Prompts de exemplo
 
 ```
-Liste minhas contas Google Ads acessíveis pela MCC
+Liste as minhas contas do Google Ads
 Quanto gastei hoje em Google Ads e qual o ROAS por campanha?
 Top 10 palavras-chave por custo nos últimos 7 dias
 ```

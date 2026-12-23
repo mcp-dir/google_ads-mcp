@@ -1,6 +1,6 @@
 # Instalação rápida
 
-Google Ads é um servidor MCP remoto hospedado em `https://api.mcp.ai/p_google_ads`. Você não baixa nem roda nada localmente — só aponta seu cliente pra essa URL.
+MCP for Google Ads é um servidor MCP remoto hospedado em `https://api.mcp.ai/p_google_ads`. Você não baixa nem roda nada localmente — só aponta seu cliente pra essa URL.
 
 A auth acontece em runtime: clientes com **OAuth 2.1** (Claude Desktop, Cursor, VS Code recentes) abrem o browser na 1ª chamada (magic-link). Clientes sem OAuth recebem a tool `authenticate` — abra `https://app.mcp.ai/agent-auth`, faça login, copie o JWT e cole no chat.
 
@@ -10,7 +10,7 @@ A auth acontece em runtime: clientes com **OAuth 2.1** (Claude Desktop, Cursor, 
 
 [➕ Abrir no Claude e conectar](https://claude.ai/new?modal=add-custom-connector#settings/customize-connectors)
 
-Manual: [claude.ai/customize/connectors](https://claude.ai/customize/connectors?surface=cowork) → **+** → **Adicionar conector personalizado** → `Google Ads` / `https://api.mcp.ai/p_google_ads`.
+Manual: [claude.ai/customize/connectors](https://claude.ai/customize/connectors?surface=cowork) → **+** → **Adicionar conector personalizado** → `MCP for Google Ads` / `https://api.mcp.ai/p_google_ads`.
 
 Config file (legado): `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS) ou `%APPDATA%\Claude\claude_desktop_config.json` (Windows):
 

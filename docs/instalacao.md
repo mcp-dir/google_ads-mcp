@@ -1,6 +1,6 @@
 # Instalação detalhada
 
-Google Ads é um servidor MCP remoto. Aponte seu cliente pra `https://api.mcp.ai/p_google_ads`. Snippets rápidos: [INSTALL.md](../INSTALL.md).
+MCP for Google Ads é um servidor MCP remoto. Aponte seu cliente pra `https://api.mcp.ai/p_google_ads`. Snippets rápidos: [INSTALL.md](../INSTALL.md).
 
 | Cliente | URL | Auth |
 |---|---|---|

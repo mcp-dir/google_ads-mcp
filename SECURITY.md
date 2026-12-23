@@ -1,6 +1,6 @@
 # Security Policy
 
-O acesso ao Google Ads é via token (OAuth access_token ou JWT do agent-auth). **O token equivale a uma senha** — não compartilhe, não cole em chats públicos/issues/pastebins.
+O acesso ao MCP for Google Ads é via token (OAuth access_token ou JWT do agent-auth). **O token equivale a uma senha** — não compartilhe, não cole em chats públicos/issues/pastebins.
 
 - Prefira **OAuth 2.1** quando o cliente suportar: o token nunca passa pelo chat.
 - No fluxo **agent-auth**, o JWT passa pelo provedor LLM (Anthropic / OpenAI / Cursor) — ative retenção zero (Claude "Improve Claude" off, Cursor Privacy Mode) e rotacione.

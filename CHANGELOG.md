@@ -4,6 +4,12 @@ Segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e [SemVer](htt
 
 ## [Unreleased]
 
+## [0.1.1] — 2026-12-23
+
+### Alterado
+- Nova forma de conectar, agora a padrão: entrar com o Google, sem developer token. As credenciais próprias continuam como opção e as conexões existentes não mudam
+- Catálogo e documentação atualizados: 29 ferramentas: 15 de consulta, 14 de escrita
+
 ## [0.1.0] — 2026-06-10
 
 ### Adicionado

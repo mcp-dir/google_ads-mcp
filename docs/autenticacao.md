@@ -1,6 +1,6 @@
 # Autenticação
 
-Google Ads usa um único endpoint público (`https://api.mcp.ai/p_google_ads`).
+MCP for Google Ads usa um único endpoint público (`https://api.mcp.ai/p_google_ads`).
 
 Dois fluxos, escolhidos automaticamente pelo cliente:
 

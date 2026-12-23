@@ -1,61 +1,68 @@
-# Google Ads
+# MCP for Google Ads
 
-### Google Ads para Claude, ChatGPT e agentes de IA
+### Your Google Ads accounts inside Claude, ChatGPT and AI agents, with Google sign-in
 
-Gestão completa de Google Ads: leitura (campanhas, performance, ROAS, keywords, termos de busca) e escrita (pausar/ativar/remover campanhas, ad groups, ads e keywords, ajustar orçamento e lance, criar budget, campanha, ad group, keywords positivas/negativas e RSAs). Você fornece developer token, OAuth client_id/secret, refresh_token e MCC, sem etapa OAuth no servidor.
+> ⚠️ Independent connector by MCP.AI, not affiliated with, sponsored or endorsed by Google. Google Ads is a trademark of Google LLC, named only to identify the ad platform.
 
-- 📊 **29 ferramentas**
-- ✏️ **Leitura e escrita**
-- 💬 **Funciona com qualquer cliente MCP**: Claude Desktop, Cursor, VS Code, Cline, Continue
-- 🔑 **Login via magic-link (sem senha)**
+Manage your own Google Ads accounts from Claude, ChatGPT, Cursor or your own agent through the official Google Ads API. Sign in with Google: no developer token and no Google Cloud project. Your agent reads campaigns, ads, keywords, search terms and change history, reports cost, clicks, conversions and ROAS and, when you ask, pauses, enables, removes or creates campaigns, ad groups, ads and keywords and changes budgets and bids. Changes take effect right away, so keep tool approval on. Hosted: one URL, nothing to install.
 
-[English version](README.en.md) · [Documentação completa](docs/) · [Skill pra agentes](skills/)
+- 🔑 **Google sign-in**: no developer token, no Google Cloud project
+- 📊 **Performance**: cost, clicks, conversions and ROAS by campaign, for any period
+- 🔎 **Keywords and search terms**: what you pay for and what people actually searched
+- 🕓 **Change history**: what changed in the account
+- ⏯️ **Pause, enable or remove**: campaigns, ad groups, ads and keywords
+- 💰 **Budgets and bids**, in the account currency
+- 🧱 **Create**: budgets, campaigns, ad groups, keywords, negatives, responsive search ads and sitelinks
+- 🏢 **Many accounts**: the accounts under your MCC show up in the same connection
+- 🌐 **Mirrored REST API** for your backend, on top of MCP
+
+[Versão em português](README.pt.md) · [Full docs (PT-BR)](docs/) · [Agent skill](skills/)
 
 ---
 
-## Instalar em 1 clique
+## One-click install
 
-### Claude (Web e Desktop)
+### Claude (Web and Desktop)
 
-A Anthropic unificou a instalação de MCPs em `claude.ai/customize/connectors`. **O mesmo link serve pra Claude Web e Claude Desktop** (basta estar logado):
+Anthropic unified MCP installation at `claude.ai/customize/connectors`. **The same link works for Claude Web and Claude Desktop** (just be logged in):
 
-[➕ Abrir no Claude e conectar](https://claude.ai/new?modal=add-custom-connector#settings/customize-connectors)
+[➕ Open in Claude and connect](https://claude.ai/new?modal=add-custom-connector#settings/customize-connectors)
 
-**Manual** (se o deeplink não abrir): [claude.ai/customize/connectors](https://claude.ai/customize/connectors?surface=cowork) → **+** → **Adicionar conector personalizado** → cole **Nome** `Google Ads` e **URL** `https://api.mcp.ai/p_google_ads`.
+**Manual** (if the deeplink does not open): [claude.ai/customize/connectors](https://claude.ai/customize/connectors?surface=cowork) → **+** → **Add custom connector** → paste **Name** `MCP for Google Ads` and **URL** `https://api.mcp.ai/p_google_ads`.
 
 ### Cursor
 
-[➕ Instalar Google Ads no Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=google_ads&config=eyJ1cmwiOiJodHRwczovL2FwaS5tY3AuYWkvcF9nb29nbGVfYWRzIn0=)
+[➕ Install MCP for Google Ads in Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=google_ads&config=eyJ1cmwiOiJodHRwczovL2FwaS5tY3AuYWkvcF9nb29nbGVfYWRzIn0=)
 
 ### VS Code (Copilot Chat)
 
-[➕ Instalar Google Ads no VS Code](vscode:mcp/install?name=google_ads&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fapi.mcp.ai%2Fp_google_ads%22%7D)
+[➕ Install MCP for Google Ads in VS Code](vscode:mcp/install?name=google_ads&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fapi.mcp.ai%2Fp_google_ads%22%7D)
 
-### ChatGPT, Manus, OpenClaw e mais 40+ clientes
+### ChatGPT, Manus, OpenClaw and 40+ other clients
 
-Funciona em qualquer cliente MCP que suporte **MCP over HTTP**. A URL do servidor é sempre:
+Works with any MCP client that speaks **MCP over HTTP**. The server URL is always:
 
 ```
 https://api.mcp.ai/p_google_ads
 ```
 
-Detalhes por cliente: [INSTALL.md](INSTALL.md).
+Per-client details: [INSTALL.md](INSTALL.md).
 
 ---
 
-## Exemplos de uso
+## Example prompts
 
 ```
-Liste minhas contas Google Ads acessíveis pela MCC
-Quanto gastei hoje em Google Ads e qual o ROAS por campanha?
-Top 10 palavras-chave por custo nos últimos 7 dias
+List my Google Ads accounts
+How much did I spend today on Google Ads and what is the ROAS per campaign?
+Top 10 keywords by cost in the last 7 days
 ```
 
 ---
 
-## 29 ferramentas disponíveis
+## 29 tools available
 
-| Tool | Descrição |
+| Tool | Description |
 |---|---|
 | `google_ads_list_accounts` | List all Google Ads MCCs and ALL customer accounts the OAuth token can access (via customers:listAccessibleCustomers — not just hierarchy of the MCC). |
 | `google_ads_status` | Without account: overview of all Google Ads MCCs and customer_ids. |
@@ -74,10 +81,10 @@ Top 10 palavras-chave por custo nos últimos 7 dias
 | `google_ads_campaign_update_status` | Pause, enable or remove one or more Google Ads campaigns. |
 | `google_ads_campaign_update_budget` | Update the daily budget of a campaign. |
 | `google_ads_ad_group_update_status` | Pause, enable or remove ad groups. |
-| `google_ads_ad_update_status` | Pause, enable or remove ads. Each entry needs ad_group_id + ad_id because the ad resource is keyed by both (customers/X/adGroupAds/{ad_group_id}~{ad_id}). Bulk support: accepts customer_ids for batched execution. |
+| `google_ads_ad_update_status` | Pause, enable or remove ads. Each entry needs ad_group_id + ad_id because the ad resource is keyed by both (customers/X/adGroupAds/{ad_group_id}~{ad_id}). |
 | `google_ads_keyword_update_status` | Pause, enable or remove keywords. |
 | `google_ads_keyword_update_bid` | Update max CPC for one or more keywords. |
-| `google_ads_campaign_budget_create` | Create a campaign_budget. Required to create a campaign. Amount is daily, in account currency unit (50 = R$50/day). Bulk support: accepts customer_ids for batched execution. |
+| `google_ads_campaign_budget_create` | Create a campaign_budget. Required to create a campaign. Amount is daily, in account currency unit (50 = R$50/day). |
 | `google_ads_campaign_create` | Create a Google Ads campaign. Defaults to channel_type=SEARCH, status=PAUSED (safe), bidding_strategy=MANUAL_CPC. Provide budget_id from google_ads_campaign_budget_create. Declares no EU political advertising by defau… |
 | `google_ads_ad_group_create` | Create an ad group inside a campaign. |
 | `google_ads_keyword_add` | Add positive keywords to an ad group. |
@@ -87,35 +94,50 @@ Top 10 palavras-chave por custo nos últimos 7 dias
 | `google_ads_sitelink_create` | Create sitelink extensions and attach them to a campaign (default), the whole account (scope=customer) or an ad group. |
 | `google_ads_sitelink_remove` | Detach sitelinks from a campaign / account / ad group. |
 
-Detalhe de cada tool: [docs/ferramentas.md](docs/ferramentas.md)
+Details for each tool: [docs/ferramentas.md](docs/ferramentas.md) (PT-BR)
 
 ---
 
-## Preços
+## Pricing
 
-Grátis.
-
----
-
-## Privacidade & LGPD
-
-- **Sub-processadores**: o LLM host que você escolher (Claude, ChatGPT, Cursor, agente próprio). Lista completa em [docs/privacidade-lgpd.md](docs/privacidade-lgpd.md).
-- Os dados retornados pelas tools são enviados ao **LLM host que você escolher**, sub-processador fora do nosso controle. Recomendamos planos com opt-out de treinamento.
+Free.
 
 ---
 
-## Perguntas frequentes
+## Privacy & data protection
 
-**O servidor é open source?**
-O servidor é proprietário (hosted). Este repositório é o wrapper público com manifestos, docs e skills — tudo MIT.
+- **Sub-processors**: the LLM host you choose (Claude, ChatGPT, Cursor, your own agent). Full list in [docs/privacidade-lgpd.md](docs/privacidade-lgpd.md).
+- Data returned by the tools is sent to **the LLM host you choose**, a sub-processor outside our control. We recommend plans with training opt-out.
 
-**Posso usar com agente próprio (não Claude/Cursor)?**
-Sim — qualquer cliente que suporte MCP over HTTP. URL: `https://api.mcp.ai/p_google_ads`.
+---
+
+## FAQ
+
+**Is this a Google product?**
+No. It's an independent MCP.AI connector that uses the official Google Ads API, with Google's own sign-in. Google Ads is a trademark of Google LLC, named only to identify the platform, with no affiliation, sponsorship or endorsement.
+
+**Do I need a developer token?**
+No. You sign in with your Google account and authorize access to Google Ads.
+
+**Can I use my own credentials?**
+Yes. On the connection screen, pick Your own credentials and enter your developer token, client ID, client secret, refresh token and MCC. Same tools.
+
+**Google said the app isn't verified. Why?**
+This notice can appear while Google hasn't finished verifying the Google Ads permission. Check that the app is named MCP.AI and continue only if you want to authorize it.
+
+**Can the AI change my budget on its own?**
+The assistant only changes the account when it uses a write tool, and the change takes effect right away. Keep tool approval on in your assistant and ask to see what will change first.
+
+**How much does it cost?**
+It's free. Your ad spend is still billed by Google.
+
+**Is the server open source?**
+The server is proprietary (hosted). This repository is the public wrapper with manifests, docs and skills, all MIT.
 
 
 ---
 
-## Suporte
+## Support
 
 - 📧 [google_ads@mcp.ai](mailto:google_ads@mcp.ai)
 - 🐛 [GitHub Issues](https://github.com/mcp-dir/google_ads-mcp/issues)
@@ -123,6 +145,6 @@ Sim — qualquer cliente que suporte MCP over HTTP. URL: `https://api.mcp.ai/p_g
 
 ---
 
-## Licença
+## License
 
-MIT — veja [LICENSE](LICENSE). O servidor MCP em `api.mcp.ai/p_google_ads` é proprietário (hosted); este repositório (manifestos, docs, skills) é MIT.
+MIT — see [LICENSE](LICENSE). The MCP server at `api.mcp.ai/p_google_ads` is proprietary (hosted); this repo (manifests, docs, skills) is MIT.

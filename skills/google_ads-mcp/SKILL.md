@@ -1,13 +1,13 @@
 ---
 name: google_ads-mcp
-description: Skill da REST API do Google Ads na MCP.AI: 25 endpoints em /api/google_ads. Gestão completa de Google Ads: leitura (campanhas, performance, ROAS, keywords, termos de busca) e escrita (pausar/ativar/remover campanhas, ad groups, ads e keywords, ajustar orçamento e lance, criar budget, campanha, ad group, keywords positivas/negativas e RSAs). Você fornece developer token, OAuth client_id/secret, refresh_token e MCC, sem etapa OAuth no servidor. Autentique com workspace API key (sk_live) gerada em app.mcp.ai/settings/api-keys. Use quando o usuário pedir algo coberto pelos endpoints.
+description: Manage the user's own Google Ads accounts (official Google Ads API, Google sign-in): list accounts first (google_ads_list_accounts), then spend, ROAS, keywords, search terms and change history. Write tools apply immediately and REMOVED is irreversible: always show what will change (old vs new) and get the user's explicit agreement before calling them. Amounts are in the account currency. Remote server at https://api.mcp.ai/p_google_ads.
 ---
 
-# Google Ads — REST API skill
+# MCP for Google Ads — REST API skill
 
-Você tem acesso à **Google Ads** REST API na MCP.AI.
+Você tem acesso à **MCP for Google Ads** REST API na MCP.AI.
 
-> Gestão completa de Google Ads: leitura (campanhas, performance, ROAS, keywords, termos de busca) e escrita (pausar/ativar/remover campanhas, ad groups, ads e keywords, ajustar orçamento e lance, criar budget, campanha, ad group, keywords positivas/negativas e RSAs). Você fornece developer token, OAuth client_id/secret, refresh_token e MCC, sem etapa OAuth no servidor.
+> Gerencie as suas contas do Google Ads pelo Claude, ChatGPT, Cursor ou pelo seu agente pela API oficial do Google Ads. Entre com o Google: sem developer token e sem projeto no Google Cloud. O agente lê campanhas, anúncios, palavras-chave, termos de busca e histórico de alterações, traz custo, cliques, conversões e ROAS e, quando você pede, pausa, ativa, remove ou cria campanhas, grupos, anúncios e palavras-chave e muda orçamento e lance. As mudanças valem na hora, então mantenha a aprovação de ferramentas ligada. Hospedado: uma URL, nada para instalar.
 
 ## Base URL
 
@@ -59,7 +59,7 @@ Overview de MCCs e customer_ids (sem account). _(POST /api/google_ads/status)_
 
 | Parâmetro | Tipo | Obrigatório | Descrição |
 |---|---|---|---|
-| `account` | string | Não | MCC: mcc_id ou label da conexão (multi-MCC). Omita se houver apenas uma. |
+| `account` | string | Não | Conexão: label/e-mail da conta Google ou mcc_id, quando houver mais de uma. Omita se houver apenas uma. |
 | `customer_id` | string | Não | Customer ID (10 dígitos, hífens opcionais). Default = primeiro customer / MCC. |
 
 #### `google_ads_account`
@@ -68,7 +68,7 @@ Info do customer: nome, moeda, timezone _(POST /api/google_ads/customers/info)_
 
 | Parâmetro | Tipo | Obrigatório | Descrição |
 |---|---|---|---|
-| `account` | string | Não | MCC: mcc_id ou label da conexão (multi-MCC). Omita se houver apenas uma. |
+| `account` | string | Não | Conexão: label/e-mail da conta Google ou mcc_id, quando houver mais de uma. Omita se houver apenas uma. |
 | `customer_id` | string | Não | Customer ID (10 dígitos, hífens opcionais). Default = primeiro customer / MCC. |
 
 #### `google_ads_campaigns`
@@ -77,7 +77,7 @@ Listar campanhas com status e orçamentos _(POST /api/google_ads/customers/campa
 
 | Parâmetro | Tipo | Obrigatório | Descrição |
 |---|---|---|---|
-| `account` | string | Não | MCC: mcc_id ou label da conexão (multi-MCC). Omita se houver apenas uma. |
+| `account` | string | Não | Conexão: label/e-mail da conta Google ou mcc_id, quando houver mais de uma. Omita se houver apenas uma. |
 | `customer_id` | string | Não | Customer ID (10 dígitos, hífens opcionais). Default = primeiro customer / MCC. |
 | `status` | string | Não | Filtro por status (default ENABLED) (ENABLED, PAUSED) |
 
@@ -87,7 +87,7 @@ Performance de hoje: custo, impressões, cliques, conversões, ROAS por campanha
 
 | Parâmetro | Tipo | Obrigatório | Descrição |
 |---|---|---|---|
-| `account` | string | Não | MCC: mcc_id ou label da conexão (multi-MCC). Omita se houver apenas uma. |
+| `account` | string | Não | Conexão: label/e-mail da conta Google ou mcc_id, quando houver mais de uma. Omita se houver apenas uma. |
 | `customer_id` | string | Não | Customer ID (10 dígitos, hífens opcionais). Default = primeiro customer / MCC. |
 
 #### `google_ads_roas`
@@ -96,7 +96,7 @@ ROAS por período (default mês corrente). _(POST /api/google_ads/customers/roas
 
 | Parâmetro | Tipo | Obrigatório | Descrição |
 |---|---|---|---|
-| `account` | string | Não | MCC: mcc_id ou label da conexão (multi-MCC). Omita se houver apenas uma. |
+| `account` | string | Não | Conexão: label/e-mail da conta Google ou mcc_id, quando houver mais de uma. Omita se houver apenas uma. |
 | `customer_id` | string | Não | Customer ID (10 dígitos, hífens opcionais). Default = primeiro customer / MCC. |
 | `since` | string | Não | Início YYYY-MM-DD (default: primeiro dia do mês) |
 | `until` | string | Não | Fim YYYY-MM-DD (default: hoje) |
@@ -107,7 +107,7 @@ Listar ads habilitados com tipo, status, nome da campanha e policy_summary (appr
 
 | Parâmetro | Tipo | Obrigatório | Descrição |
 |---|---|---|---|
-| `account` | string | Não | MCC: mcc_id ou label da conexão (multi-MCC). Omita se houver apenas uma. |
+| `account` | string | Não | Conexão: label/e-mail da conta Google ou mcc_id, quando houver mais de uma. Omita se houver apenas uma. |
 | `customer_id` | string | Não | Customer ID (10 dígitos, hífens opcionais). Default = primeiro customer / MCC. |
 
 #### `google_ads_keywords`
@@ -116,7 +116,7 @@ Keywords: métricas, search terms, status/policy (action=status), diagnóstico d
 
 | Parâmetro | Tipo | Obrigatório | Descrição |
 |---|---|---|---|
-| `account` | string | Não | MCC: mcc_id ou label da conexão (multi-MCC). Omita se houver apenas uma. |
+| `account` | string | Não | Conexão: label/e-mail da conta Google ou mcc_id, quando houver mais de uma. Omita se houver apenas uma. |
 | `customer_id` | string | Não | Customer ID (10 dígitos, hífens opcionais). Default = primeiro customer / MCC. |
 | `action` | string | Não | Ação (default keywords). status = approval_status + system_serving_status + disapproval_reasons (responde 'por que não está servindo?'). diagnostics = Quality Score + position_estimates (top-of-page CPC) + impression_share + rank-lost vs budget-lost (responde 'é lance ou Quality Score?'). raw = GAQL SELECT customizado. (keywords, search_terms, status, diagnostics, raw) |
 | `query` | string | Não | Apenas para action=raw: GAQL SELECT |
@@ -130,7 +130,7 @@ Histórico de alterações (quem mudou o quê): campanhas, anúncios, lances, UR
 
 | Parâmetro | Tipo | Obrigatório | Descrição |
 |---|---|---|---|
-| `account` | string | Não | MCC: mcc_id ou label da conexão (multi-MCC). Omita se houver apenas uma. |
+| `account` | string | Não | Conexão: label/e-mail da conta Google ou mcc_id, quando houver mais de uma. Omita se houver apenas uma. |
 | `customer_id` | string | Não | Customer ID (10 dígitos, hífens opcionais). Default = primeiro customer / MCC. |
 | `since` | string | Não | Início "YYYY-MM-DD" ou "YYYY-MM-DD HH:MM:SS". Máx 30 dias atrás. Para polling incremental, passe o timestamp da última mudança vista. |
 | `until` | string | Não | Fim "YYYY-MM-DD" ou "YYYY-MM-DD HH:MM:SS" (default: agora) |
@@ -143,7 +143,7 @@ Performance diária: custo, impressões, cliques, conversões, revenue por dia _
 
 | Parâmetro | Tipo | Obrigatório | Descrição |
 |---|---|---|---|
-| `account` | string | Não | MCC: mcc_id ou label da conexão (multi-MCC). Omita se houver apenas uma. |
+| `account` | string | Não | Conexão: label/e-mail da conta Google ou mcc_id, quando houver mais de uma. Omita se houver apenas uma. |
 | `customer_id` | string | Não | Customer ID (10 dígitos, hífens opcionais). Default = primeiro customer / MCC. |
 | `days` | number | Não | Janela em dias (default 7) |
 
@@ -153,7 +153,7 @@ Pausar, ativar ou remover campanhas (REMOVED é irreversível) _(POST /api/googl
 
 | Parâmetro | Tipo | Obrigatório | Descrição |
 |---|---|---|---|
-| `account` | string | Não | MCC: mcc_id ou label da conexão (multi-MCC). Omita se houver apenas uma. |
+| `account` | string | Não | Conexão: label/e-mail da conta Google ou mcc_id, quando houver mais de uma. Omita se houver apenas uma. |
 | `customer_id` | string | Não | Customer ID (10 dígitos, hífens opcionais). Default = primeiro customer / MCC. |
 | `campaign_ids` | array | Sim | IDs das campanhas |
 | `status` | string | Sim | Novo status (ENABLED, PAUSED, REMOVED) |
@@ -165,7 +165,7 @@ Ajustar o orçamento diário de uma campanha (na unidade da moeda da conta) _(PO
 
 | Parâmetro | Tipo | Obrigatório | Descrição |
 |---|---|---|---|
-| `account` | string | Não | MCC: mcc_id ou label da conexão (multi-MCC). Omita se houver apenas uma. |
+| `account` | string | Não | Conexão: label/e-mail da conta Google ou mcc_id, quando houver mais de uma. Omita se houver apenas uma. |
 | `customer_id` | string | Não | Customer ID (10 dígitos, hífens opcionais). Default = primeiro customer / MCC. |
 | `campaign_id` | string | Sim | ID da campanha |
 | `amount` | number | Sim | Novo orçamento diário (ex.: 50.5 = R$50,50) |
@@ -176,7 +176,7 @@ Pausar, ativar ou remover ad groups _(POST /api/google_ads/ad-groups/update-stat
 
 | Parâmetro | Tipo | Obrigatório | Descrição |
 |---|---|---|---|
-| `account` | string | Não | MCC: mcc_id ou label da conexão (multi-MCC). Omita se houver apenas uma. |
+| `account` | string | Não | Conexão: label/e-mail da conta Google ou mcc_id, quando houver mais de uma. Omita se houver apenas uma. |
 | `customer_id` | string | Não | Customer ID (10 dígitos, hífens opcionais). Default = primeiro customer / MCC. |
 | `ad_group_ids` | array | Sim | IDs dos ad groups |
 | `status` | string | Sim | Novo status (ENABLED, PAUSED, REMOVED) |
@@ -188,7 +188,7 @@ Pausar, ativar ou remover anúncios (precisa de ad_group_id + ad_id) _(POST /api
 
 | Parâmetro | Tipo | Obrigatório | Descrição |
 |---|---|---|---|
-| `account` | string | Não | MCC: mcc_id ou label da conexão (multi-MCC). Omita se houver apenas uma. |
+| `account` | string | Não | Conexão: label/e-mail da conta Google ou mcc_id, quando houver mais de uma. Omita se houver apenas uma. |
 | `customer_id` | string | Não | Customer ID (10 dígitos, hífens opcionais). Default = primeiro customer / MCC. |
 | `ads` | array | Sim | Lista de {ad_group_id, ad_id} |
 | `status` | string | Sim | Novo status (ENABLED, PAUSED, REMOVED) |
@@ -200,7 +200,7 @@ Pausar, ativar ou remover keywords (precisa de ad_group_id + criterion_id) _(POS
 
 | Parâmetro | Tipo | Obrigatório | Descrição |
 |---|---|---|---|
-| `account` | string | Não | MCC: mcc_id ou label da conexão (multi-MCC). Omita se houver apenas uma. |
+| `account` | string | Não | Conexão: label/e-mail da conta Google ou mcc_id, quando houver mais de uma. Omita se houver apenas uma. |
 | `customer_id` | string | Não | Customer ID (10 dígitos, hífens opcionais). Default = primeiro customer / MCC. |
 | `keywords` | array | Sim | Lista de {ad_group_id, criterion_id} |
 | `status` | string | Sim | Novo status (ENABLED, PAUSED, REMOVED) |
@@ -212,7 +212,7 @@ Ajustar max CPC de keywords (na unidade da moeda da conta) _(POST /api/google_ad
 
 | Parâmetro | Tipo | Obrigatório | Descrição |
 |---|---|---|---|
-| `account` | string | Não | MCC: mcc_id ou label da conexão (multi-MCC). Omita se houver apenas uma. |
+| `account` | string | Não | Conexão: label/e-mail da conta Google ou mcc_id, quando houver mais de uma. Omita se houver apenas uma. |
 | `customer_id` | string | Não | Customer ID (10 dígitos, hífens opcionais). Default = primeiro customer / MCC. |
 | `keywords` | array | Sim | Lista de {ad_group_id, criterion_id} |
 | `cpc_bid` | number | Sim | Novo max CPC aplicado a todas (ex.: 1.5 = R$1,50) |
@@ -224,7 +224,7 @@ Criar um campaign_budget (pré-requisito de toda campanha) _(POST /api/google_ad
 
 | Parâmetro | Tipo | Obrigatório | Descrição |
 |---|---|---|---|
-| `account` | string | Não | MCC: mcc_id ou label da conexão (multi-MCC). Omita se houver apenas uma. |
+| `account` | string | Não | Conexão: label/e-mail da conta Google ou mcc_id, quando houver mais de uma. Omita se houver apenas uma. |
 | `customer_id` | string | Não | Customer ID (10 dígitos, hífens opcionais). Default = primeiro customer / MCC. |
 | `name` | string | Sim | Nome do orçamento (único na conta) |
 | `amount` | number | Sim | Orçamento diário na unidade da moeda da conta |
@@ -236,13 +236,16 @@ Criar uma campanha (default SEARCH, PAUSED, MANUAL_CPC). _(POST /api/google_ads/
 
 | Parâmetro | Tipo | Obrigatório | Descrição |
 |---|---|---|---|
-| `account` | string | Não | MCC: mcc_id ou label da conexão (multi-MCC). Omita se houver apenas uma. |
+| `account` | string | Não | Conexão: label/e-mail da conta Google ou mcc_id, quando houver mais de uma. Omita se houver apenas uma. |
 | `customer_id` | string | Não | Customer ID (10 dígitos, hífens opcionais). Default = primeiro customer / MCC. |
 | `name` | string | Sim | Nome da campanha |
 | `budget_id` | string | Sim | ID do campaign_budget |
-| `channel_type` | string | Não | Default SEARCH (SEARCH, DISPLAY, SHOPPING, VIDEO, PERFORMANCE_MAX) |
-| `bidding_strategy` | string | Não | Default MANUAL_CPC (MANUAL_CPC, MAXIMIZE_CONVERSIONS, MAXIMIZE_CONVERSION_VALUE, MAXIMIZE_CLICKS) |
+| `channel_type` | string | Não | Default SEARCH. VIDEO e PERFORMANCE_MAX não entram: o Google recusa os dois por esse caminho (SEARCH, DISPLAY, SHOPPING) |
+| `bidding_strategy` | string | Não | Default MANUAL_CPC. SHOPPING não aceita MAXIMIZE_CONVERSIONS (MANUAL_CPC, MAXIMIZE_CONVERSIONS, MAXIMIZE_CONVERSION_VALUE, MAXIMIZE_CLICKS) |
 | `status` | string | Não | Default PAUSED (seguro pra campanha nova) (ENABLED, PAUSED) |
+| `merchant_id` | string | Não | OBRIGATÓRIO em channel_type=SHOPPING: id da conta do Merchant Center vinculada |
+| `feed_label` | string | Não | Só SHOPPING. Rótulo do feed / país de venda, ex.: "BR" |
+| `campaign_priority` | number | Não | Só SHOPPING. Default 0 (0-2) |
 
 #### `google_ads_ad_group_create`
 
@@ -250,11 +253,11 @@ Criar um ad group dentro de uma campanha _(POST /api/google_ads/ad-groups/create
 
 | Parâmetro | Tipo | Obrigatório | Descrição |
 |---|---|---|---|
-| `account` | string | Não | MCC: mcc_id ou label da conexão (multi-MCC). Omita se houver apenas uma. |
+| `account` | string | Não | Conexão: label/e-mail da conta Google ou mcc_id, quando houver mais de uma. Omita se houver apenas uma. |
 | `customer_id` | string | Não | Customer ID (10 dígitos, hífens opcionais). Default = primeiro customer / MCC. |
 | `campaign_id` | string | Sim | ID da campanha |
 | `name` | string | Sim | Nome do ad group |
-| `type` | string | Não | Default SEARCH_STANDARD (SEARCH_STANDARD, DISPLAY_STANDARD, SHOPPING_PRODUCT_ADS, VIDEO_BUMPER, VIDEO_TRUE_VIEW_IN_STREAM) |
+| `type` | string | Não | Default SEARCH_STANDARD. Tipos VIDEO não entram: ad group de campanha de vídeo é read-only na API (SEARCH_STANDARD, DISPLAY_STANDARD, SHOPPING_PRODUCT_ADS) |
 | `status` | string | Não | Default ENABLED (ENABLED, PAUSED) |
 | `cpc_bid` | number | Não | Max CPC default do grupo (moeda da conta) |
 
@@ -264,7 +267,7 @@ Adicionar keywords positivas a um ad group _(POST /api/google_ads/keywords/add)_
 
 | Parâmetro | Tipo | Obrigatório | Descrição |
 |---|---|---|---|
-| `account` | string | Não | MCC: mcc_id ou label da conexão (multi-MCC). Omita se houver apenas uma. |
+| `account` | string | Não | Conexão: label/e-mail da conta Google ou mcc_id, quando houver mais de uma. Omita se houver apenas uma. |
 | `customer_id` | string | Não | Customer ID (10 dígitos, hífens opcionais). Default = primeiro customer / MCC. |
 | `ad_group_id` | string | Sim | ID do ad group |
 | `keywords` | array | Sim | Lista de {text, match_type?, cpc_bid?} |
@@ -277,7 +280,7 @@ Adicionar keywords negativas (campaign ou ad group) _(POST /api/google_ads/negat
 
 | Parâmetro | Tipo | Obrigatório | Descrição |
 |---|---|---|---|
-| `account` | string | Não | MCC: mcc_id ou label da conexão (multi-MCC). Omita se houver apenas uma. |
+| `account` | string | Não | Conexão: label/e-mail da conta Google ou mcc_id, quando houver mais de uma. Omita se houver apenas uma. |
 | `customer_id` | string | Não | Customer ID (10 dígitos, hífens opcionais). Default = primeiro customer / MCC. |
 | `scope` | string | Sim | Onde anexar (campaign, ad_group) |
 | `target_id` | string | Sim | campaign_id se scope=campaign, ad_group_id se scope=ad_group |
@@ -290,7 +293,7 @@ Criar um Responsive Search Ad (RSA) num ad group _(POST /api/google_ads/ads/resp
 
 | Parâmetro | Tipo | Obrigatório | Descrição |
 |---|---|---|---|
-| `account` | string | Não | MCC: mcc_id ou label da conexão (multi-MCC). Omita se houver apenas uma. |
+| `account` | string | Não | Conexão: label/e-mail da conta Google ou mcc_id, quando houver mais de uma. Omita se houver apenas uma. |
 | `customer_id` | string | Não | Customer ID (10 dígitos, hífens opcionais). Default = primeiro customer / MCC. |
 | `ad_group_id` | string | Sim | ID do ad group |
 | `headlines` | array | Sim | 3 a 15 headlines (cada <= 30 chars) |
@@ -306,7 +309,7 @@ Listar sitelinks e onde estão linkados (campanha / conta / ad group) _(POST /ap
 
 | Parâmetro | Tipo | Obrigatório | Descrição |
 |---|---|---|---|
-| `account` | string | Não | MCC: mcc_id ou label da conexão (multi-MCC). Omita se houver apenas uma. |
+| `account` | string | Não | Conexão: label/e-mail da conta Google ou mcc_id, quando houver mais de uma. Omita se houver apenas uma. |
 | `customer_id` | string | Não | Customer ID (10 dígitos, hífens opcionais). Default = primeiro customer / MCC. |
 
 #### `google_ads_sitelink_create`
@@ -315,7 +318,7 @@ Criar sitelinks e linkar numa campanha (default), na conta ou num ad group _(POS
 
 | Parâmetro | Tipo | Obrigatório | Descrição |
 |---|---|---|---|
-| `account` | string | Não | MCC: mcc_id ou label da conexão (multi-MCC). Omita se houver apenas uma. |
+| `account` | string | Não | Conexão: label/e-mail da conta Google ou mcc_id, quando houver mais de uma. Omita se houver apenas uma. |
 | `customer_id` | string | Não | Customer ID (10 dígitos, hífens opcionais). Default = primeiro customer / MCC. |
 | `scope` | string | Não | Onde anexar (default campaign; customer = conta inteira) (campaign, customer, ad_group) |
 | `target_id` | string | Não | campaign_id ou ad_group_id; omitir se scope=customer |
@@ -328,7 +331,7 @@ Desligar sitelinks (remove só a associação; o asset fica na biblioteca) _(POS
 
 | Parâmetro | Tipo | Obrigatório | Descrição |
 |---|---|---|---|
-| `account` | string | Não | MCC: mcc_id ou label da conexão (multi-MCC). Omita se houver apenas uma. |
+| `account` | string | Não | Conexão: label/e-mail da conta Google ou mcc_id, quando houver mais de uma. Omita se houver apenas uma. |
 | `customer_id` | string | Não | Customer ID (10 dígitos, hífens opcionais). Default = primeiro customer / MCC. |
 | `link_resource_names` | array | Sim | resource_names das associações vindos de google_ads_sitelinks |
 | `partial_failure` | boolean | Não | Tolera falhas parciais |

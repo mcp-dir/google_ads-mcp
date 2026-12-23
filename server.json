@@ -1,9 +1,9 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.mcp-dir/google_ads-mcp",
-  "title": "Google Ads",
-  "description": "Full Google Ads management: read (campaigns, performance, ROAS, keywords, search terms) and write (p",
-  "version": "0.1.0",
+  "title": "MCP for Google Ads",
+  "description": "Google Ads in AI agents: spend, ROAS, search terms, budgets and campaigns. No developer token.",
+  "version": "0.1.1",
   "repository": {
     "url": "https://github.com/mcp-dir/google_ads-mcp",
     "source": "github"

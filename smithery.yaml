@@ -1,22 +1,26 @@
-# Smithery configuration for Google Ads
+# Smithery configuration for MCP for Google Ads
 # Schema: https://smithery.ai/docs/build/project-config
 # Remote HTTP MCP — server hosted at https://api.mcp.ai/p_google_ads
 
 name: google_ads-mcp
-displayName: "Google Ads"
+displayName: "MCP for Google Ads"
 description: >
-  Gestão completa de Google Ads: leitura (campanhas, performance, ROAS, keywords, termos de busca) e escrita (pausar/ativar/remover campanhas, ad groups, ads e keywords, ajustar orçamento e lance, criar budget, campanha, ad group, keywords positivas/negativas e RSAs). Você fornece developer token, OAuth client_id/secret, refresh_token e MCC, sem etapa OAuth no servidor.
+  Gerencie as suas contas do Google Ads pelo Claude, ChatGPT, Cursor ou pelo seu agente pela API oficial do Google Ads. Entre com o Google: sem developer token e sem projeto no Google Cloud. O agente lê campanhas, anúncios, palavras-chave, termos de busca e histórico de alterações, traz custo, cliques, conversões e ROAS e, quando você pede, pausa, ativa, remove ou cria campanhas, grupos, anúncios e palavras-chave e muda orçamento e lance. As mudanças valem na hora, então mantenha a aprovação de ferramentas ligada. Hospedado: uma URL, nada para instalar.
 
-version: 0.1.0
+version: 0.1.1
 license: MIT
 homepage: https://github.com/mcp-dir/google_ads-mcp
 repository: https://github.com/mcp-dir/google_ads-mcp
 
 tags:
-  - google_ads
+  - google-ads
+  - google-ads-api
+  - advertising
+  - ads-reporting
+  - paid-media
+  - marketing
+  - ppc
   - brazil
-  - horizontal
-  - read-write
 
 # Remote HTTP MCP — sem startCommand local (servidor já hospedado)
 startCommand:
